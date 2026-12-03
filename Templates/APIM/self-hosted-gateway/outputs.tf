@@ -19,7 +19,7 @@ output "APIM_NAME" {
 }
 
 output "SELF_HOSTED_GW_NAME" {
-  value     = "${azurerm_api_management.this.name}-sgw"
+  value     = local.self_hosted_gw_name
   sensitive = false
 }
 
@@ -29,12 +29,26 @@ output "APP_RESOURCE_GROUP" {
 }
 
 output "SELF_HOSTED_GW_CLIENT_ID" {
-  value     = azuread_service_principal.self_hosted.client_id
+  value     = azurerm_user_assigned_identity.self_hosted.client_id
   sensitive = false
 }
 
-# Uncomment to output the client secret
-# output "SELF_HOSTED_GW_CLIENT_SECRET" {
-#   value     = azuread_service_principal_password.self_hosted.value
-#   sensitive = true
-# }
+output "AKS_SUBSCRIPTION_ID" {
+  value = local.aks_subscription_id
+}
+
+output "AKS_RESOURCE_GROUP" {
+  value = var.aks_resource_group
+}
+
+output "AKS_CLUSTER_NAME" {
+  value = var.aks_cluster_name
+}
+
+output "GATEWAY_NAMESPACE" {
+  value = var.gateway_namespace
+}
+
+output "GATEWAY_PROBE_API_ID" {
+  value = azurerm_api_management_api.gateway_probe.id
+}

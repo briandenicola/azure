@@ -1,14 +1,19 @@
-resource azurerm_public_ip "apim" {
+resource "azurerm_public_ip" "apim" {
   name                = local.apim_pip_name
   location            = azurerm_resource_group.this.location
   resource_group_name = azurerm_resource_group.this.name
   allocation_method   = "Static"
   sku                 = "Standard"
-  domain_name_label   = "${local.apim_name}"
+  domain_name_label   = local.apim_name
+
+  lifecycle {
+    # APIM adds this service-owned tag after attaching the public IP.
+    ignore_changes = [ip_tags["FirstPartyUsage"]]
+  }
 }
 
 resource "azurerm_api_management" "this" {
-  depends_on = [ 
+  depends_on = [
     azurerm_subnet.apim,
     azurerm_subnet_network_security_group_association.apim,
     azurerm_public_ip.apim,

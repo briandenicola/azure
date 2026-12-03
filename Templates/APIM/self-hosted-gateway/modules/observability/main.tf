@@ -2,10 +2,10 @@ data "azurerm_client_config" "current" {}
 data "azurerm_subscription" "current" {}
 
 locals {
-  location             = var.region
-  monitor_rg_name      = "${var.resource_name}-monitor_rg"
-  grafana_name         = "${var.resource_name}-grafana"
-  prometheus_name      = "${var.resource_name}-prometheus"
+  location        = var.region
+  monitor_rg_name = "${var.resource_name}-monitor_rg"
+  grafana_name    = "${var.resource_name}-grafana"
+  prometheus_name = "${var.resource_name}-prometheus"
   streams = [
     "Microsoft-ContainerLog",
     "Microsoft-ContainerLogV2",
@@ -19,11 +19,11 @@ locals {
     "Microsoft-ContainerInventory",
     "Microsoft-ContainerNodeInventory",
     "Microsoft-Perf"
-  ]  
+  ]
 }
 
 resource "azurerm_resource_group" "this" {
-  name     = "${local.monitor_rg_name}"
+  name     = local.monitor_rg_name
   location = local.location
 
   tags = {

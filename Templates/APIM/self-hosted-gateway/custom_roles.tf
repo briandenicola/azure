@@ -7,8 +7,8 @@ resource "azurerm_role_definition" "apim_config_api_validator" {
     actions = [
       "Microsoft.Authorization/*/read"
     ]
-    not_actions     = []
-    data_actions    = []
+    not_actions      = []
+    data_actions     = []
     not_data_actions = []
   }
 
@@ -23,8 +23,8 @@ resource "azurerm_role_definition" "apim_gateway_config_reader" {
   description = "Can read self-hosted gateway configuration from Configuration API"
 
   permissions {
-    actions          = []
-    not_actions      = []
+    actions     = []
+    not_actions = []
     data_actions = [
       "Microsoft.ApiManagement/service/gateways/getConfiguration/action"
     ]

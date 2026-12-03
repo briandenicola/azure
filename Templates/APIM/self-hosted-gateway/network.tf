@@ -95,7 +95,7 @@ resource "azurerm_network_security_group" "this" {
     source_address_prefix      = "AzureLoadBalancer"
     destination_address_prefix = "VirtualNetwork"
   }
-  
+
   security_rule {
     name                       = "atm_to_apim_443"
     priority                   = 1102
@@ -106,7 +106,7 @@ resource "azurerm_network_security_group" "this" {
     destination_port_range     = "443"
     source_address_prefix      = "AzureTrafficManager"
     destination_address_prefix = "VirtualNetwork"
-  }  
+  }
 
   security_rule {
     name                       = "vnet_to_internet_80"
@@ -163,7 +163,7 @@ resource "azurerm_network_security_group" "this" {
     access                     = "Allow"
     protocol                   = "Tcp"
     source_port_range          = "*"
-    destination_port_ranges     = [1886,443]
+    destination_port_ranges    = [1886, 443]
     source_address_prefix      = "VirtualNetwork"
     destination_address_prefix = "AzureMonitor"
   }
